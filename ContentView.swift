@@ -1,18 +1,36 @@
 
-import SwiftUI
+import UIKit
 import WebKit
 
-struct ContentView: View {
-    var body: some View {
-        GameWebView()
-            .ignoresSafeArea()
+@UIApplicationMain
+class AppDelegate: UIResponder, UIApplicationDelegate {
+    var window: UIWindow?
+
+    func application(
+        _ application: UIApplication,
+        didFinishLaunchingWithOptions launchOptions:
+        [UIApplication.LaunchOptionsKey: Any]?
+    ) -> Bool {
+        window = UIWindow(frame: UIScreen.main.bounds)
+        window?.rootViewController = ViewController()
+        window?.makeKeyAndVisible()
+        return true
     }
 }
 
-struct GameWebView: UIViewRepresentable {
-    func makeUIView(context: Context) -> WKWebView {
-        let webView = WKWebView()
-        webView.scrollView.bounces = false
+class ViewController: UIViewController {
+    var webView: WKWebView!
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+
+        webView = WKWebView(frame: view.bounds)
+        webView.autoresizingMask = [
+            .flexibleWidth,
+            .flexibleHeight
+        ]
+
+        view.addSubview(webView)
 
         if let url = Bundle.main.url(
             forResource: "BlockOria_iPhone",
@@ -22,19 +40,6 @@ struct GameWebView: UIViewRepresentable {
                 url,
                 allowingReadAccessTo: url.deletingLastPathComponent()
             )
-        }
-
-        return webView
-    }
-
-    func updateUIView(_ webView: WKWebView, context: Context) {}
-}
-
-@main
-struct BlockOriaApp: App {
-    var body: some Scene {
-        WindowGroup {
-            ContentView()
         }
     }
 }
