@@ -1,0 +1,24 @@
+
+name: BlockOria
+
+options:
+  bundleIdPrefix: com.blockoria
+  deploymentTarget:
+    iOS: "12.0"
+
+targets:
+  BlockOria:
+    type: application
+    platform: iOS
+    sources:
+      - ContentView.swift
+    resources:
+      - BlockOria_iPhone.html
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.blockoria.game
+        SWIFT_VERSION: "5.0"
+        IPHONEOS_DEPLOYMENT_TARGET: "12.0"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: BlockOria
+        TARGETED_DEVICE_FAMILY: "1,2"
